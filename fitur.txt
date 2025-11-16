@@ -1,0 +1,23 @@
+admin :
+- buat akun untuk peminjam dan petugas
+- membuat laporan dalam bentuk excel
+- melihat daftar ruangan
+- melihat jadwal ruang
+- managemen ruang
+- managemen akun 
+- melihat daftar peminjaman
+- Kelola ruang
+
+petugas :
+- meneytujui peminjaman dari peminjam
+- melihat jadwal ruang dan generate laporan
+
+peminjam :
+- registrasi 
+- melihat daftar ruang
+- melihat jadwal ruang
+- mengajukan peminjaman
+
+fitur semua user :
+- login/logout
+- melihat jadwal ruangan
