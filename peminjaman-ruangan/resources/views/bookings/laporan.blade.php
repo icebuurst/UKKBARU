@@ -191,4 +191,164 @@ document.getElementById('end_date').addEventListener('change', function() {
     }
 });
 </script>
+
+<style>
+/* Responsive untuk Halaman Laporan */
+@media (max-width: 768px) {
+    /* Summary Cards - Stack ke bawah */
+    .row.mb-4 .col-md-3 {
+        margin-bottom: 1rem !important;
+    }
+    
+    /* Filter Form - Stack buttons */
+    .col-md-4 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .col-md-4 button {
+        width: 100% !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .col-md-4 .btn.me-2 {
+        margin-right: 0 !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    /* Export Section */
+    .d-inline {
+        display: block !important;
+        width: 100%;
+    }
+    
+    .d-inline button {
+        width: 100% !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .ms-2 {
+        margin-left: 0 !important;
+        display: block !important;
+        margin-top: 0.5rem !important;
+    }
+    
+    /* Table responsive enhancement */
+    .table-responsive {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        margin: -1px;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .table-responsive table {
+        min-width: 1000px !important;
+        margin-bottom: 0 !important;
+    }
+    
+    /* Table cells - Compact pada mobile */
+    .table th,
+    .table td {
+        font-size: 0.8rem !important;
+        padding: 0.5rem !important;
+        white-space: nowrap;
+    }
+    
+    .table td small {
+        font-size: 0.7rem !important;
+    }
+    
+    /* Summary cards - Compact */
+    .card.bg-primary,
+    .card.bg-success,
+    .card.bg-warning,
+    .card.bg-danger {
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .card.bg-primary .card-body,
+    .card.bg-success .card-body,
+    .card.bg-warning .card-body,
+    .card.bg-danger .card-body {
+        padding: 1rem !important;
+    }
+    
+    .card.bg-primary h2,
+    .card.bg-success h2,
+    .card.bg-warning h2,
+    .card.bg-danger h2 {
+        font-size: 1.75rem !important;
+    }
+    
+    .card.bg-primary h6,
+    .card.bg-success h6,
+    .card.bg-warning h6,
+    .card.bg-danger h6 {
+        font-size: 0.85rem !important;
+    }
+    
+    /* Filter card header */
+    .card-header {
+        font-size: 0.95rem !important;
+        padding: 0.75rem 1rem !important;
+    }
+    
+    /* Badge pada header */
+    .badge.ms-2 {
+        margin-left: 0.5rem !important;
+        font-size: 0.7rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ultra compact untuk layar kecil */
+    h2.fw-bold {
+        font-size: 1.25rem !important;
+    }
+    
+    .card-body {
+        padding: 0.75rem !important;
+    }
+    
+    .table th,
+    .table td {
+        font-size: 0.75rem !important;
+        padding: 0.4rem !important;
+    }
+    
+    /* Summary cards - More compact */
+    .card.bg-primary h2,
+    .card.bg-success h2,
+    .card.bg-warning h2,
+    .card.bg-danger h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Date inputs lebih kecil */
+    .form-control,
+    .form-label {
+        font-size: 0.85rem !important;
+    }
+    
+    /* Buttons */
+    .btn {
+        font-size: 0.8rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+}
+
+/* Horizontal scroll indicator */
+@media (max-width: 768px) {
+    .table-responsive::after {
+        content: "⟵ Geser ke kiri/kanan untuk melihat semua kolom ⟶";
+        display: block;
+        text-align: center;
+        padding: 0.5rem;
+        font-size: 0.75rem;
+        color: #6c757d;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+}
+</style>
 @endsection
