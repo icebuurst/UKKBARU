@@ -898,19 +898,15 @@
                       Ingat saya
                     </label>
                   </div>
-                  <a href="javascript:void(0)" class="link-muted">
-                    Lupa kata sandi?
-                  </a>
                 </div>
 
-                <!-- Info role -->
-                <div class="mb-3" style="font-size: 11px; color: var(--muted);">
-                  <i class="bi bi-info-circle"></i>
-                  <span>
-                    Untuk akun <strong>Admin</strong> dan <strong>Petugas</strong>,
-                    silakan hubungi pihak pengelola jika belum memiliki kredensial.
-                  </span>
-                </div>
+          <!-- Info role: Petugas contact -->
+          <div class="mb-3" style="font-size: 11px; color: var(--muted);">
+            <i class="bi bi-info-circle"></i>
+            <span>
+              Untuk akun Petugas, silakan hubungi pihak pengelola jika belum memiliki kredential.
+            </span>
+          </div>
 
                 <!-- Primary button -->
                 <button
@@ -1102,8 +1098,6 @@
                 padding: "14px 18px",
                 fontFamily: "'Inter', sans-serif",
                 boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
-                minWidth: "340px",
-                maxWidth: "420px",
                 border: "1px solid rgba(255, 255, 255, 0.2)",
               },
               offset: {

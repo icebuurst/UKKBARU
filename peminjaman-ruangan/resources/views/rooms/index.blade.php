@@ -124,6 +124,48 @@
         box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         margin-bottom: 2rem;
     }
+    /* Improved stat cards */
+    .stat-card-modern {
+        background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+        border-radius: 12px;
+        padding: 1rem;
+        min-height: 72px;
+        transition: transform .25s ease, box-shadow .25s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+    }
+    .stat-card-modern:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(16,24,40,0.08);
+    }
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .stat-card-modern:hover .stat-icon {
+        transform: scale(1.05);
+        box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    }
+    .stat-card-modern .stat-label {
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+    .stat-card-modern .stat-value {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+    }
+    @media (max-width: 576px) {
+        .stat-card-modern { padding: 0.75rem; }
+        .stat-card-modern .stat-value { font-size: 1.1rem; }
+    }
 </style>
 
 <div class="container-fluid px-4 py-3">
@@ -150,28 +192,48 @@
     
     <!-- Stats Quick View -->
     <div class="row g-3 mb-4">
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="50">
-            <div class="stat-card-modern" style="--card-color: #1ceff4;">
-                <div class="stat-label">Total Ruangan</div>
-                <div class="stat-value">{{ $rooms->count() }}</div>
+        <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="50">
+            <div class="stat-card-modern p-3 d-flex align-items-center" style="--card-color: #1ceff4;">
+                <div class="stat-icon me-3 rounded-circle" style="background: rgba(28,238,244,0.12);">
+                    <i class="bi bi-building" style="font-size: 1.5rem; color: var(--card-color);"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Total Ruangan</div>
+                    <div class="stat-value">{{ $rooms->count() }}</div>
+                </div>
             </div>
         </div>
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="stat-card-modern" style="--card-color: #10b981;">
-                <div class="stat-label">Total Kapasitas</div>
-                <div class="stat-value">{{ $rooms->sum('kapasitas') }}</div>
+        <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-card-modern p-3 d-flex align-items-center" style="--card-color: #10b981;">
+                <div class="stat-icon me-3 rounded-circle" style="background: rgba(16,185,129,0.08);">
+                    <i class="bi bi-people-fill" style="font-size: 1.5rem; color: var(--card-color);"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Total Kapasitas</div>
+                    <div class="stat-value">{{ $rooms->sum('kapasitas') }}</div>
+                </div>
             </div>
         </div>
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="150">
-            <div class="stat-card-modern" style="--card-color: #fbbf24;">
-                <div class="stat-label">Total Booking</div>
-                <div class="stat-value">{{ $rooms->sum('bookings_count') }}</div>
+        <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="stat-card-modern p-3 d-flex align-items-center" style="--card-color: #fbbf24;">
+                <div class="stat-icon me-3 rounded-circle" style="background: rgba(251,191,36,0.08);">
+                    <i class="bi bi-calendar-check" style="font-size: 1.5rem; color: var(--card-color);"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Total Booking</div>
+                    <div class="stat-value">{{ $rooms->sum('bookings_count') }}</div>
+                </div>
             </div>
         </div>
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="stat-card-modern" style="--card-color: #808080;">
-                <div class="stat-label">Avg Kapasitas</div>
-                <div class="stat-value">{{ $rooms->avg('kapasitas') ? round($rooms->avg('kapasitas')) : 0 }}</div>
+        <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-card-modern p-3 d-flex align-items-center" style="--card-color: #808080;">
+                <div class="stat-icon me-3 rounded-circle" style="background: rgba(128,128,128,0.08);">
+                    <i class="bi bi-bar-chart" style="font-size: 1.5rem; color: var(--card-color);"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Avg Kapasitas</div>
+                    <div class="stat-value">{{ $rooms->avg('kapasitas') ? round($rooms->avg('kapasitas')) : 0 }}</div>
+                </div>
             </div>
         </div>
     </div>

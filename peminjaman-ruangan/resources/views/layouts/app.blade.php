@@ -1620,6 +1620,137 @@
                 -webkit-overflow-scrolling: touch !important;
             }
         }
+
+        /* Extra fixes for very small screens (iPhone/Android phones ~<=420px)
+           Ensure sidebar hidden, main content uses full width, and prevent horizontal scroll */
+        @media (max-width: 420px) {
+            /* Force sidebar hidden by default and ensure show class works */
+            .sidebar {
+                transform: translateX(-110%) !important;
+                left: -320px !important;
+                width: 260px !important;
+            }
+
+            .sidebar.show {
+                transform: translateX(0) !important;
+                left: 0 !important;
+            }
+
+            /* Main content full width and no left margin */
+            .main-content, .container-fluid {
+                margin-left: 0 !important;
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .top-navbar {
+                left: 0 !important;
+                padding-left: 3.5rem !important; /* leave space for hamburger */
+            }
+
+            /* Prevent any horizontal overflow */
+            html, body {
+                overflow-x: hidden !important;
+            }
+
+            /* Make sure large cards/tables shrink/flex properly */
+            .card, .stat-card-modern, .room-card-modern {
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+
+            /* Move sidebar header content right to avoid collision with hamburger */
+            .sidebar .mb-4 {
+                padding-left: 3.75rem !important; /* leave space for hamburger */
+            }
+
+            /* Ensure hamburger sits above sidebar overlay */
+            .hamburger-menu {
+                z-index: 1201 !important;
+            }
+
+            .table-responsive {
+                -webkit-overflow-scrolling: touch !important;
+            }
+
+            /* Reduce padding for very small screens */
+            .btn, .form-control, .form-select {
+                font-size: 0.85rem !important;
+                padding: 0.5rem 0.75rem !important;
+            }
+        }
+        
+        /* Responsive popups, toasts, and notification dropdown tweaks */
+        @media (max-width: 420px) {
+            /* Make notification dropdown fixed, full-width and scrollable on small screens */
+            .notification-dropdown {
+                position: fixed !important;
+                top: 70px !important; /* below top navbar/hamburger */
+                right: 10px !important;
+                left: 10px !important;
+                width: auto !important;
+                max-width: calc(100% - 20px) !important;
+                height: calc(100vh - 120px) !important;
+                border-radius: 12px !important;
+                overflow: auto !important;
+                z-index: 20000 !important;
+                transform: none !important;
++                opacity: 1 !important;
++                visibility: visible !important;
++            }
++
+            .notification-list {
+                max-height: calc(100vh - 220px) !important;
++                overflow-y: auto !important;
++                -webkit-overflow-scrolling: touch !important;
++            }
++
+            .notification-header, .notification-footer {
+                position: sticky !important;
++                top: 0 !important;
++                z-index: 20001 !important;
++                background: white !important;
++            }
++
+            .notification-trigger {
+                z-index: 20002 !important;
++            }
++
+            /* SweetAlert2 responsive overrides */
++            .swal2-popup {
++                width: 92% !important;
++                max-width: 420px !important;
++                box-sizing: border-box !important;
++                font-size: 14px !important;
++                padding: 1rem !important;
++                border-radius: 12px !important;
++            }
++
+            .swal2-title { font-size: 1.05rem !important; }
++            .swal2-actions { display: flex !important; flex-direction: column !important; gap: 8px !important; }
++            .swal2-styled { min-height: 44px !important; padding: 10px 12px !important; border-radius: 10px !important; }
++
+            /* Toastify / custom toasts on very small screens: full-width with margins */
++            .toastify, .toast.custom-toast, .toastify-wrapper {
++                min-width: calc(100vw - 32px) !important;
++                max-width: calc(100vw - 32px) !important;
++                margin: 12px !important;
++                left: 16px !important;
++                right: 16px !important;
++                box-sizing: border-box !important;
++                border-radius: 12px !important;
++            }
++
+            /* Ensure built-in bootstrap toast container is full-width-ish */
++            .position-fixed.bottom-0.end-0 {
++                left: 0 !important;
++                right: 0 !important;
++                padding: 12px !important;
++            }
++        }
+*** End Patch
     </style>
     
     @yield('styles')
