@@ -91,8 +91,8 @@
                     <i class="bi bi-info-circle me-2"></i>Informasi
                 </div>
                 <div class="card-body">
-                    <p class="mb-2"><strong>Dibuat:</strong> {{ $room->created_at->format('d M Y H:i') }}</p>
-                    <p class="mb-0"><strong>Terakhir Diubah:</strong> {{ $room->updated_at->format('d M Y H:i') }}</p>
+                    <p class="mb-2"><strong>Dibuat:</strong> {{ $room->created_at ? $room->created_at->format('d M Y H:i') : '-' }}</p>
+                    <p class="mb-0"><strong>Terakhir Diubah:</strong> {{ $room->updated_at ? $room->updated_at->format('d M Y H:i') : '-' }}</p>
                 </div>
             </div>
         </div>

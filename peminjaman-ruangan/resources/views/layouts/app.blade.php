@@ -1403,6 +1403,223 @@
                 margin-top: 0 !important;
             }
         }
+        
+        /* ========================================
+           GLOBAL MOBILE RESPONSIVE FOR ALL PAGES
+           ======================================== */
+        
+        /* Tablet & Mobile Base (≤1024px) */
+        @media (max-width: 1024px) {
+            .container-fluid {
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+            }
+            
+            h1, h2 {
+                font-size: 1.75rem !important;
+            }
+            
+            h3, h4 {
+                font-size: 1.25rem !important;
+            }
+            
+            h5, h6 {
+                font-size: 1rem !important;
+            }
+        }
+        
+        /* Mobile (≤768px) */
+        @media (max-width: 768px) {
+            /* Container & Spacing */
+            .container-fluid {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            
+            /* Typography */
+            h1, h2 {
+                font-size: 1.5rem !important;
+            }
+            
+            h3, h4 {
+                font-size: 1.15rem !important;
+            }
+            
+            h5, h6 {
+                font-size: 0.95rem !important;
+            }
+            
+            p, div, span {
+                font-size: 0.9rem !important;
+            }
+            
+            small {
+                font-size: 0.75rem !important;
+            }
+            
+            /* Cards & Panels */
+            .card, .stat-card-modern, .room-card-modern, .chart-card-modern {
+                margin-bottom: 1rem !important;
+                border-radius: 12px !important;
+            }
+            
+            .card-body, .chart-body-modern {
+                padding: 1rem !important;
+            }
+            
+            .card-header, .chart-header-modern {
+                padding: 1rem !important;
+            }
+            
+            /* Grid Columns - Auto Responsive */
+            .row.g-4 {
+                --bs-gutter-x: 1rem !important;
+                --bs-gutter-y: 1rem !important;
+            }
+            
+            .col-md-6, .col-lg-6, .col-xl-6,
+            .col-md-4, .col-lg-4, .col-xl-4,
+            .col-md-3, .col-lg-3, .col-xl-3 {
+                width: 100% !important;
+                flex: 0 0 100% !important;
+            }
+            
+            /* Tables */
+            .table-responsive {
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+            
+            table {
+                font-size: 0.85rem !important;
+            }
+            
+            th, td {
+                padding: 0.75rem !important;
+            }
+            
+            /* Buttons */
+            .btn {
+                font-size: 0.85rem !important;
+                padding: 0.625rem 1.25rem !important;
+            }
+            
+            .btn-sm {
+                font-size: 0.75rem !important;
+                padding: 0.5rem 1rem !important;
+            }
+            
+            /* Forms */
+            .form-control, .form-select {
+                font-size: 0.9rem !important;
+                padding: 0.625rem 0.875rem !important;
+            }
+            
+            .form-label {
+                font-size: 0.85rem !important;
+            }
+            
+            /* Badges */
+            .badge {
+                font-size: 0.7rem !important;
+                padding: 0.35rem 0.75rem !important;
+            }
+            
+            /* Modals */
+            .modal-dialog {
+                margin: 1rem !important;
+            }
+            
+            .modal-content {
+                border-radius: 12px !important;
+            }
+            
+            /* Flex & D-Flex */
+            .d-flex.justify-content-between {
+                flex-direction: column !important;
+                gap: 0.75rem !important;
+            }
+            
+            .d-flex.gap-2, .d-flex.gap-3, .d-flex.gap-4 {
+                gap: 0.75rem !important;
+            }
+            
+            /* Images */
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            
+            /* Prevent Horizontal Scroll */
+            body, html {
+                overflow-x: hidden !important;
+            }
+            
+            .row {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+        }
+        
+        /* Small Mobile (≤480px) */
+        @media (max-width: 480px) {
+            .container-fluid {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            
+            h1, h2 {
+                font-size: 1.25rem !important;
+            }
+            
+            h3, h4 {
+                font-size: 1rem !important;
+            }
+            
+            h5, h6 {
+                font-size: 0.9rem !important;
+            }
+            
+            .card, .stat-card-modern {
+                padding: 0.75rem !important;
+                border-radius: 10px !important;
+            }
+            
+            .btn {
+                font-size: 0.8rem !important;
+                padding: 0.5rem 1rem !important;
+            }
+            
+            table {
+                font-size: 0.75rem !important;
+            }
+            
+            th, td {
+                padding: 0.5rem !important;
+            }
+        }
+        
+        /* Touch Optimization */
+        @media (max-width: 768px) {
+            /* Better tap targets */
+            a, button, .btn, .nav-link {
+                min-height: 44px !important;
+                min-width: 44px !important;
+                touch-action: manipulation !important;
+            }
+            
+            /* Remove hover effects on touch */
+            @media (hover: none) {
+                *:hover {
+                    transform: none !important;
+                }
+            }
+            
+            /* Smooth scrolling */
+            * {
+                -webkit-overflow-scrolling: touch !important;
+            }
+        }
     </style>
     
     @yield('styles')
@@ -1470,11 +1687,14 @@
                     <i class="bi bi-house-door me-2"></i> Dashboard
                 </a>
                 
-                @if(Auth::user()->role !== 'peminjam')
                 <a href="{{ route('rooms.index') }}" class="nav-link {{ request()->routeIs('rooms.*') ? 'active' : '' }}">
-                    <i class="bi bi-door-open me-2"></i> Kelola Ruangan
+                    <i class="bi bi-door-open me-2"></i> 
+                    @if(Auth::user()->role === 'admin')
+                        Kelola Ruangan
+                    @else
+                        Daftar Ruangan
+                    @endif
                 </a>
-                @endif
                 
                 <a href="{{ route('bookings.index') }}" class="nav-link {{ request()->routeIs('bookings.index') || request()->routeIs('bookings.create') || request()->routeIs('bookings.show') || request()->routeIs('bookings.edit') ? 'active' : '' }}">
                     <i class="bi bi-calendar-check me-2"></i> 
@@ -1642,6 +1862,10 @@
     
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
     
     <!-- Toastify JS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
@@ -2091,7 +2315,181 @@
                 }
             });
         });
+
+        // Fix for modal backdrop issues
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure all modals have proper backdrop behavior
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                // When modal is completely hidden
+                modal.addEventListener('hidden.bs.modal', function (event) {
+                    console.log('Modal hidden event fired');
+                    
+                    // Remove ALL backdrops (in case there are multiple)
+                    setTimeout(() => {
+                        const backdrops = document.querySelectorAll('.modal-backdrop');
+                        console.log('Found backdrops:', backdrops.length);
+                        backdrops.forEach(backdrop => {
+                            backdrop.remove();
+                        });
+                        
+                        // Restore body state
+                        document.body.classList.remove('modal-open');
+                        document.body.style.overflow = '';
+                        document.body.style.paddingRight = '';
+                    }, 100);
+                });
+
+                // Force close modal on ESC key
+                modal.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        const modalInstance = bootstrap.Modal.getInstance(this);
+                        if (modalInstance) {
+                            modalInstance.hide();
+                        }
+                    }
+                });
+            });
+
+            // Global ESC key handler
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    // Close all open modals
+                    const openModals = document.querySelectorAll('.modal.show');
+                    openModals.forEach(modal => {
+                        const modalInstance = bootstrap.Modal.getInstance(modal);
+                        if (modalInstance) {
+                            modalInstance.hide();
+                        }
+                    });
+                }
+            });
+
+            // Click backdrop to close
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-backdrop')) {
+                    const openModals = document.querySelectorAll('.modal.show');
+                    openModals.forEach(modal => {
+                        const modalInstance = bootstrap.Modal.getInstance(modal);
+                        if (modalInstance) {
+                            modalInstance.hide();
+                        }
+                    });
+                }
+            });
+        });
+        
+        // ============================================
+        // GLOBAL DELETE CONFIRMATION FUNCTION
+        // ============================================
+        function confirmDelete(itemName, deleteUrl) {
+            Swal.fire({
+                title: 'Konfirmasi Hapus',
+                html: `Apakah Anda yakin ingin menghapus <strong>${itemName}</strong>?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: '<i class="bi bi-trash me-2"></i>Ya, Hapus',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                customClass: {
+                    popup: 'swal2-modern',
+                    title: 'swal2-title-modern',
+                    confirmButton: 'btn btn-danger',
+                    cancelButton: 'btn btn-secondary'
+                },
+                buttonsStyling: false,
+                padding: '2rem',
+                width: '500px'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Show loading
+                    Swal.fire({
+                        title: 'Menghapus...',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    
+                    // Create form and submit
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = deleteUrl;
+                    
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = '_token';
+                    csrfInput.value = document.querySelector('meta[name="csrf-token"]').content;
+                    
+                    const methodInput = document.createElement('input');
+                    methodInput.type = 'hidden';
+                    methodInput.name = '_method';
+                    methodInput.value = 'DELETE';
+                    
+                    form.appendChild(csrfInput);
+                    form.appendChild(methodInput);
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
     </script>
+    
+    <style>
+        /* SweetAlert2 Modern Styling */
+        .swal2-modern {
+            border-radius: 16px !important;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15) !important;
+        }
+        
+        .swal2-title-modern {
+            color: #191919 !important;
+            font-weight: 700 !important;
+            font-size: 1.5rem !important;
+        }
+        
+        .swal2-popup .swal2-actions {
+            gap: 12px !important;
+            margin-top: 1.5rem !important;
+        }
+        
+        .swal2-popup .btn {
+            padding: 0.75rem 2rem !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            font-size: 1rem !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            min-width: 120px !important;
+        }
+        
+        .swal2-popup .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+            color: white !important;
+        }
+        
+        .swal2-popup .btn-danger:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+        }
+        
+        .swal2-popup .btn-secondary {
+            background: #e5e7eb !important;
+            color: #374151 !important;
+        }
+        
+        .swal2-popup .btn-secondary:hover {
+            background: #d1d5db !important;
+            transform: translateY(-2px) !important;
+        }
+        
+        .swal2-icon.swal2-warning {
+            border-color: #f59e0b !important;
+            color: #f59e0b !important;
+        }
+    </style>
     
     @yield('scripts')
 </body>

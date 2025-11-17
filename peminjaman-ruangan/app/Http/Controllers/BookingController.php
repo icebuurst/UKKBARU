@@ -123,6 +123,12 @@ class BookingController extends Controller
     {
         $booking = Booking::findOrFail($id);
 
+        // Only peminjam can edit their own pending bookings
+        if (Auth::user()->role === 'peminjam' && 
+            ($booking->id_user !== Auth::id() || $booking->status !== 'pending')) {
+            abort(403, 'Unauthorized');
+        }
+
         $validated = $request->validate([
             'id_room' => 'required|exists:room,id_room',
             'keperluan' => 'required|string|max:255',

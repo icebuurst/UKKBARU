@@ -25,7 +25,7 @@
                                 <option value="">-- Pilih Ruangan --</option>
                                 @foreach($rooms as $room)
                                 <option value="{{ $room->id_room }}" {{ old('id_room') == $room->id_room ? 'selected' : '' }}>
-                                    {{ $room->nama_room }} - {{ $room->lokasi }} (Kapasitas: {{ $room->kapasitas }})
+                                    {{ $room->nama_room }} - {{ $room->lokasi ?? 'Lokasi tidak tersedia' }} (Kapasitas: {{ $room->kapasitas }} orang)
                                 </option>
                                 @endforeach
                             </select>

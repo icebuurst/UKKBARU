@@ -134,8 +134,8 @@
                     <p class="mb-2"><strong>Status:</strong> 
                         <span class="badge-status badge-{{ $booking->status }}">{{ ucfirst($booking->status) }}</span>
                     </p>
-                    <p class="mb-2"><strong>Diajukan:</strong> {{ $booking->created_at->format('d M Y H:i') }}</p>
-                    @if($booking->updated_at != $booking->created_at)
+                    <p class="mb-2"><strong>Diajukan:</strong> {{ $booking->created_at ? $booking->created_at->format('d M Y H:i') : '-' }}</p>
+                    @if($booking->updated_at && $booking->created_at && $booking->updated_at != $booking->created_at)
                     <p class="mb-0"><strong>Terakhir Diubah:</strong> {{ $booking->updated_at->format('d M Y H:i') }}</p>
                     @endif
                 </div>

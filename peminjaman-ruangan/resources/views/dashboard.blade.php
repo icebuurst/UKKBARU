@@ -922,15 +922,13 @@
                     <p style="color: #808080; font-size: 0.85rem; margin: 0;">Export Excel/PDF</p>
                 </a>
                 
-                @if(Auth::user()->role !== 'peminjam')
-                <a href="{{ route('rooms.create') }}" class="quick-action-card">
+                <a href="{{ route('rooms.index') }}" class="quick-action-card">
                     <div class="quick-action-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
-                        <i class="bi bi-plus-circle"></i>
+                        <i class="bi bi-door-open-fill"></i>
                     </div>
-                    <h6 style="color: #191919; font-weight: 700; margin-bottom: 0.25rem;">Tambah Ruangan</h6>
-                    <p style="color: #808080; font-size: 0.85rem; margin: 0;">Create ruang baru</p>
+                    <h6 style="color: #191919; font-weight: 700; margin-bottom: 0.25rem;">Daftar Ruangan</h6>
+                    <p style="color: #808080; font-size: 0.85rem; margin: 0;">Lihat semua ruang</p>
                 </a>
-                @endif
                 
                 @if(Auth::user()->role === 'admin')
                 <a href="{{ route('users.index') }}" class="quick-action-card">
@@ -1188,10 +1186,10 @@
                 
                 <a href="{{ route('rooms.index') }}" class="quick-action-card">
                     <div class="quick-action-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                        <i class="bi bi-door-open"></i>
+                        <i class="bi bi-door-open-fill"></i>
                     </div>
-                    <h6 style="color: #191919; font-weight: 700; margin-bottom: 0.25rem;">Lihat Ruangan</h6>
-                    <p style="color: #808080; font-size: 0.85rem; margin: 0;">Browse semua ruang</p>
+                    <h6 style="color: #191919; font-weight: 700; margin-bottom: 0.25rem;">Daftar Ruangan</h6>
+                    <p style="color: #808080; font-size: 0.85rem; margin: 0;">Lihat semua ruang</p>
                 </a>
                 
                 <a href="{{ route('jadwal-reguler.index') }}" class="quick-action-card">

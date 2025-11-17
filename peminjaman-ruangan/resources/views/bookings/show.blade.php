@@ -88,10 +88,10 @@
                     
                     <div class="row mb-3">
                         <div class="col-md-3 fw-semibold">Diajukan:</div>
-                        <div class="col-md-9">{{ $booking->created_at->format('d F Y H:i') }}</div>
+                        <div class="col-md-9">{{ $booking->created_at ? $booking->created_at->format('d F Y H:i') : '-' }}</div>
                     </div>
                     
-                    @if($booking->updated_at != $booking->created_at)
+                    @if($booking->updated_at && $booking->created_at && $booking->updated_at != $booking->created_at)
                     <div class="row">
                         <div class="col-md-3 fw-semibold">Terakhir Diupdate:</div>
                         <div class="col-md-9">{{ $booking->updated_at->format('d F Y H:i') }}</div>

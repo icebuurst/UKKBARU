@@ -227,10 +227,10 @@
         </div>
         <div class="d-flex gap-3 align-items-center">
             <div class="view-toggle">
-                <button class="view-btn active" onclick="switchView('cards')">
+                <button class="view-btn active" onclick="switchView('cards', event)">
                     <i class="bi bi-grid-3x3-gap me-2"></i>Kartu
                 </button>
-                <button class="view-btn" onclick="switchView('table')">
+                <button class="view-btn" onclick="switchView('table', event)">
                     <i class="bi bi-table me-2"></i>Tabel
                 </button>
             </div>
@@ -331,37 +331,9 @@
                                     <i class="bi bi-pencil"></i> Edit
                                 </a>
                                 <button type="button" class="btn btn-sm btn-modern btn-danger-modern" 
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal{{ $jadwal->id_reguler }}">
+                                        onclick="confirmDelete('{{ $jadwal->nama_kegiatan }}', '{{ route('jadwal-reguler.destroy', $jadwal->id_reguler) }}')">
                                     <i class="bi bi-trash"></i>
                                 </button>
-                            </div>
-                            
-                            <!-- Delete Modal -->
-                            <div class="modal fade" id="deleteModal{{ $jadwal->id_reguler }}" tabindex="-1">
-                                <div class="modal-dialog modal-dialog-centered">
-                                    <div class="modal-content" style="border-radius: 16px; border: none;">
-                                        <div class="modal-header" style="border: none; padding: 1.5rem 1.5rem 1rem;">
-                                            <h5 class="modal-title fw-bold" style="color: #191919;">
-                                                <i class="bi bi-exclamation-triangle-fill me-2" style="color: #ef4444;"></i>
-                                                Konfirmasi Hapus
-                                            </h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body" style="padding: 1rem 1.5rem;">
-                                            <p class="mb-0">Apakah Anda yakin ingin menghapus jadwal <strong>{{ $jadwal->nama_kegiatan }}</strong>?</p>
-                                        </div>
-                                        <div class="modal-footer" style="border: none; padding: 1rem 1.5rem 1.5rem;">
-                                            <button type="button" class="btn btn-modern btn-outline-modern" data-bs-dismiss="modal">Batal</button>
-                                            <form action="{{ route('jadwal-reguler.destroy', $jadwal->id_reguler) }}" method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-modern btn-danger-modern">
-                                                    <i class="bi bi-trash me-2"></i>Hapus
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                             @endif
                         </div>
@@ -431,37 +403,9 @@
                                         <i class="bi bi-pencil"></i>
                                     </a>
                                     <button type="button" class="btn btn-sm btn-modern btn-danger-modern" 
-                                            data-bs-toggle="modal" data-bs-target="#deleteModalTable{{ $jadwal->id_reguler }}" title="Hapus">
+                                            onclick="confirmDelete('{{ $jadwal->nama_kegiatan }}', '{{ route('jadwal-reguler.destroy', $jadwal->id_reguler) }}')" title="Hapus">
                                         <i class="bi bi-trash"></i>
                                     </button>
-                                </div>
-                                
-                                <!-- Delete Modal -->
-                                <div class="modal fade" id="deleteModalTable{{ $jadwal->id_reguler }}" tabindex="-1">
-                                    <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content" style="border-radius: 16px; border: none;">
-                                            <div class="modal-header" style="border: none; padding: 1.5rem 1.5rem 1rem;">
-                                                <h5 class="modal-title fw-bold" style="color: #191919;">
-                                                    <i class="bi bi-exclamation-triangle-fill me-2" style="color: #ef4444;"></i>
-                                                    Konfirmasi Hapus
-                                                </h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                            </div>
-                                            <div class="modal-body" style="padding: 1rem 1.5rem;">
-                                                <p class="mb-0">Apakah Anda yakin ingin menghapus jadwal <strong>{{ $jadwal->nama_kegiatan }}</strong>?</p>
-                                            </div>
-                                            <div class="modal-footer" style="border: none; padding: 1rem 1.5rem 1.5rem;">
-                                                <button type="button" class="btn btn-modern btn-outline-modern" data-bs-dismiss="modal">Batal</button>
-                                                <form action="{{ route('jadwal-reguler.destroy', $jadwal->id_reguler) }}" method="POST" class="d-inline">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-modern btn-danger-modern">
-                                                        <i class="bi bi-trash me-2"></i>Hapus
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                             </td>
                             @endif
@@ -475,14 +419,18 @@
     @endif
 </div>
 
+@endsection
+
 @section('scripts')
 <script>
-    function switchView(view) {
+    function switchView(view, event) {
         // Update active button
         document.querySelectorAll('.view-btn').forEach(btn => {
             btn.classList.remove('active');
         });
-        event.target.closest('.view-btn').classList.add('active');
+        if (event && event.target) {
+            event.target.closest('.view-btn').classList.add('active');
+        }
         
         // Switch views
         if (view === 'cards') {
@@ -494,5 +442,4 @@
         }
     }
 </script>
-@endsection
 @endsection

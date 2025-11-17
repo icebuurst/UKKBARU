@@ -121,7 +121,7 @@
                         @foreach($bookings as $index => $booking)
                         <tr>
                             <td>{{ $index + 1 }}</td>
-                            <td>{{ $booking->created_at->format('d/m/Y H:i') }}</td>
+                            <td>{{ $booking->created_at ? $booking->created_at->format('d/m/Y H:i') : '-' }}</td>
                             <td>
                                 <div class="fw-bold">{{ $booking->user->nama }}</div>
                                 <small class="text-muted">{{ $booking->user->email }}</small>

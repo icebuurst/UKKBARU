@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola Ruangan')
+@section('title', Auth::user()->role === 'admin' ? 'Kelola Ruangan' : 'Daftar Ruangan')
 
 @section('breadcrumbs')
     <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-    <li class="breadcrumb-item active">Kelola Ruangan</li>
+    <li class="breadcrumb-item active">{{ Auth::user()->role === 'admin' ? 'Kelola Ruangan' : 'Daftar Ruangan' }}</li>
 @endsection
 
 @section('content')
@@ -131,11 +131,17 @@
     <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
         <div>
             <h2 class="fw-bold mb-1" style="color: #191919;">
-                <i class="bi bi-door-open-fill me-2" style="color: #1ceff4;"></i>Kelola Ruangan
+                <i class="bi bi-door-open-fill me-2" style="color: #1ceff4;"></i>{{ Auth::user()->role === 'admin' ? 'Kelola Ruangan' : 'Daftar Ruangan' }}
             </h2>
-            <p class="text-muted mb-0">Manajemen data ruangan yang tersedia</p>
+            <p class="text-muted mb-0">
+                @if(Auth::user()->role === 'admin')
+                    Manajemen data ruangan yang tersedia
+                @else
+                    Lihat semua ruangan yang tersedia untuk dipinjam
+                @endif
+            </p>
         </div>
-        @if(Auth::user()->role !== 'peminjam')
+        @if(Auth::user()->role === 'admin')
         <a href="{{ route('rooms.create') }}" class="btn btn-modern btn-primary-modern">
             <i class="bi bi-plus-circle me-2"></i>Tambah Ruangan
         </a>
@@ -216,7 +222,7 @@
              data-aos="fade-up" 
              data-aos-delay="{{ ($index % 3) * 100 }}"
              data-name="{{ strtolower($room->nama_room) }}"
-             data-location="{{ strtolower($room->lokasi) }}"
+             data-location="{{ strtolower($room->lokasi ?? '') }}"
              data-capacity="{{ $room->kapasitas }}"
              data-bookings="{{ $room->bookings_count }}">
             <div class="room-card-modern">
@@ -255,8 +261,8 @@
                     
                     <div class="d-flex gap-2 mb-3 flex-wrap">
                         <div class="room-info-tag">
-                            <i class="bi bi-geo-alt-fill" style="color: #1ceff4;"></i>
-                            {{ $room->lokasi }}
+                            <i class="bi bi-geo-alt-fill" style="color: #3b82f6;"></i>
+                            {{ $room->lokasi ?? 'Tidak ada lokasi' }}
                         </div>
                         <div class="room-info-tag">
                             <i class="bi bi-people-fill" style="color: #10b981;"></i>
@@ -266,10 +272,10 @@
                     
                     <div class="d-flex gap-2">
                         <a href="{{ route('rooms.show', $room->id_room) }}" 
-                           class="btn btn-modern btn-outline-modern flex-grow-1">
+                           class="btn btn-modern btn-outline-modern {{ Auth::user()->role === 'admin' ? 'flex-grow-1' : 'w-100' }}">
                             <i class="bi bi-eye"></i> Detail
                         </a>
-                        @if(Auth::user()->role !== 'peminjam')
+                        @if(Auth::user()->role === 'admin')
                         <a href="{{ route('rooms.edit', $room->id_room) }}" 
                            class="btn btn-modern btn-primary-modern flex-grow-1">
                             <i class="bi bi-pencil"></i> Edit
@@ -277,47 +283,10 @@
                         <button type="button" 
                                 class="btn btn-modern" 
                                 style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #991b1b;"
-                                data-bs-toggle="modal" 
-                                data-bs-target="#deleteModal{{ $room->id_room }}">
+                                onclick="confirmDelete('{{ $room->nama_room }}', '{{ route('rooms.destroy', $room->id_room) }}')">
                             <i class="bi bi-trash"></i>
                         </button>
                         @endif
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Delete Modal -->
-            <div class="modal fade" id="deleteModal{{ $room->id_room }}" tabindex="-1">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content border-0" style="border-radius: 20px; overflow: hidden;">
-                        <div class="modal-header" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border: none;">
-                            <h5 class="modal-title fw-bold" style="color: #991b1b;">
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus
-                            </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body p-4">
-                            <p class="mb-2">Apakah Anda yakin ingin menghapus ruangan:</p>
-                            <div class="alert alert-warning">
-                                <strong>{{ $room->nama_room }}</strong>
-                            </div>
-                            <small class="text-danger">
-                                <i class="bi bi-info-circle me-1"></i>
-                                Data booking terkait juga akan terhapus!
-                            </small>
-                        </div>
-                        <div class="modal-footer border-0">
-                            <button type="button" class="btn btn-modern btn-outline-modern" data-bs-dismiss="modal">
-                                Batal
-                            </button>
-                            <form action="{{ route('rooms.destroy', $room->id_room) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-modern" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #991b1b;">
-                                    <i class="bi bi-trash me-2"></i>Ya, Hapus
-                                </button>
-                            </form>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -334,7 +303,7 @@
         const searchTerm = e.target.value.toLowerCase();
         document.querySelectorAll('.room-item').forEach(item => {
             const name = item.dataset.name;
-            const location = item.dataset.location;
+            const location = item.dataset.location || '';
             const isVisible = name.includes(searchTerm) || location.includes(searchTerm);
             item.style.display = isVisible ? '' : 'none';
         });

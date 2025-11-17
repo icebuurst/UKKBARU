@@ -155,7 +155,7 @@
                             <i class="bi bi-calendar-plus"></i> Bergabung
                         </small>
                         <small class="fw-semibold" style="color: #191919;">
-                            {{ $user->created_at->format('d M Y') }}
+                            {{ $user->created_at ? $user->created_at->format('d M Y') : '-' }}
                         </small>
                     </div>
                     
@@ -164,14 +164,12 @@
                             <i class="bi bi-pencil"></i> Edit
                         </a>
                         @if(Auth::id() != $user->id)
-                        <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="flex-grow-1"
-                              onsubmit="return confirm('Yakin ingin menghapus user ini?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-modern w-100" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #991b1b;">
-                                <i class="bi bi-trash"></i> Hapus
-                            </button>
-                        </form>
+                        <button type="button" 
+                                class="btn btn-modern flex-grow-1" 
+                                style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #991b1b;"
+                                onclick="confirmDelete('{{ $user->name }} ({{ $user->email }})', '{{ route('users.destroy', $user->id) }}')">
+                            <i class="bi bi-trash"></i> Hapus
+                        </button>
                         @else
                         <button class="btn btn-modern flex-grow-1" style="background: #f1f3f5; color: #adb5bd;" disabled>
                             <i class="bi bi-lock"></i> Akun Anda

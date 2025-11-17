@@ -18,6 +18,9 @@
   <!-- Inter Font (Modern & Professional) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
   <style>
     /* =========================
        GLOBAL TOKENS (LIGHT)
@@ -432,6 +435,23 @@
     }
 
     /* ================================
+       TOASTIFY CUSTOM STYLES
+    ================================ */
+    .toastify {
+      font-family: "Inter", sans-serif !important;
+      border-radius: 12px !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
+    }
+
+    .toastify-close {
+      opacity: 0.7;
+    }
+
+    .toastify-close:hover {
+      opacity: 1;
+    }
+
+    /* ================================
        MOBILE RESPONSIVE ENHANCEMENTS
     ================================ */
 
@@ -512,40 +532,140 @@
       }
     }
 
-    /* Small Mobile */
+    /* Small Mobile - iPhone XR Optimized (414px) */
     @media (max-width: 480px) {
       .app-shell {
         padding: 12px;
+        min-height: -webkit-fill-available; /* iOS Safari fix */
       }
 
       .auth-card {
-        padding: 20px 16px;
+        padding: 24px 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      }
+
+      .auth-logo {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 16px;
+      }
+
+      .auth-logo i {
+        font-size: 24px;
       }
 
       .auth-title {
-        font-size: 18px;
+        font-size: 22px;
+        margin-bottom: 6px;
       }
 
       .auth-subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .auth-tabs {
+        margin-bottom: 20px;
+        gap: 8px;
+      }
+
+      .auth-tab-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 500;
+        border-radius: 12px;
+      }
+
+      .role-badge {
         font-size: 12px;
+        padding: 6px 12px;
+        margin-top: 16px;
+      }
+
+      .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .form-control {
+        font-size: 16px !important; /* Prevent iOS zoom */
+        padding: 14px 16px;
+        border-radius: 12px;
+        height: 50px; /* Touch-friendly */
+      }
+
+      .input-with-icon .form-control {
+        padding-left: 44px;
+      }
+
+      .input-icon {
+        left: 14px;
+        font-size: 18px;
+      }
+
+      .btn-toggle-password {
+        padding: 12px;
+        right: 8px;
+      }
+
+      .btn-primary-soft {
+        font-size: 15px;
+        font-weight: 600;
+        padding: 14px 20px;
+        height: 50px; /* Touch-friendly */
+        border-radius: 12px;
+      }
+
+      .btn-secondary-ghost {
+        font-size: 13px;
+        padding: 10px 16px;
+        height: 44px;
       }
 
       .form-row-inline {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+        gap: 10px;
+        margin-bottom: 20px;
       }
 
-      .link-muted {
-        margin-top: 4px;
-      }
-
-      .form-label {
-        font-size: 11px;
+      .form-check {
+        margin-bottom: 0;
       }
 
       .form-check-label {
+        font-size: 13px;
+      }
+
+      .link-muted {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .auth-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+      }
+
+      .auth-footer-text {
         font-size: 11px;
+        line-height: 1.6;
+      }
+
+      /* Toastify mobile optimization */
+      .toastify {
+        min-width: calc(100vw - 32px) !important;
+        max-width: calc(100vw - 32px) !important;
+        margin: 16px !important;
+        border-radius: 16px !important;
+        padding: 18px 20px !important;
+        font-size: 14px !important;
+      }
+
+      .toastify .bi {
+        font-size: 24px !important;
       }
     }
 
@@ -660,25 +780,27 @@
         </header>
 
         <!-- Tabs -->
-        <div class="auth-tabs">
-          <button
-            class="auth-tab-btn"
-            :class="{ active: activeTab === 'login' }"
-            type="button"
-            @click="activeTab = 'login'"
-          >
-            <i class="bi bi-box-arrow-in-right"></i>
-            Login
-          </button>
-          <button
-            class="auth-tab-btn"
-            :class="{ active: activeTab === 'register' }"
+        <div style="display: flex; justify-content: center; width: 100%;">
+          <div class="auth-tabs">
+            <button
+              class="auth-tab-btn"
+              :class="{ active: activeTab === 'login' }"
+              type="button"
+              @click="activeTab = 'login'"
+            >
+              <i class="bi bi-box-arrow-in-right"></i>
+              Login
+            </button>
+            <button
+              class="auth-tab-btn"
+              :class="{ active: activeTab === 'register' }"
             type="button"
             @click="activeTab = 'register'"
           >
             <i class="bi bi-person-plus"></i>
             Register
           </button>
+          </div>
         </div>
 
         <form @submit.prevent="handleSubmit">
@@ -804,16 +926,6 @@
                     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                     Memproses...
                   </span>
-                </button>
-
-                <!-- Secondary button (dummy) -->
-                <button
-                  type="button"
-                  class="btn-secondary-ghost"
-                  @click="fillDemoData"
-                >
-                  <i class="bi bi-magic"></i>
-                  Isi contoh data dummy
                 </button>
               </form>
 
@@ -944,8 +1056,8 @@
               valid = false;
             }
 
-            if (!form.password || form.password.length < 6) {
-              errors.password = "Kata sandi minimal 6 karakter.";
+            if (!form.password) {
+              errors.password = "Kata sandi wajib diisi.";
               valid = false;
             }
 
@@ -954,27 +1066,63 @@
               valid = false;
             }
 
+            console.log("Validation result:", valid, "Errors:", errors);
             return valid;
           };
 
           const showToast = (title, message, type = "success") => {
-            toast.title = title;
-            toast.message = message;
-            toast.subtitle = "Baru saja";
-
-            const toastEl = document.getElementById("statusToast");
-            if (!toastEl) return;
-
-            if (!toastInstance) {
-              toastInstance = new bootstrap.Toast(toastEl, {
-                delay: 3300
-              });
-            }
-            toastInstance.show();
+            Toastify({
+              text: `<div style="display: flex; align-items: center; gap: 12px;">
+                <div style="
+                  width: 36px;
+                  height: 36px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: rgba(255, 255, 255, 0.25);
+                  border-radius: 50%;
+                  flex-shrink: 0;
+                ">
+                  <i class="bi bi-${type === 'success' ? 'check-circle-fill' : 'exclamation-circle-fill'}" style="font-size: 20px; color: white;"></i>
+                </div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; font-size: 14px; margin-bottom: 2px; color: white;">${title}</div>
+                  <div style="font-size: 12px; color: rgba(255, 255, 255, 0.9);">${message}</div>
+                </div>
+              </div>`,
+              duration: 3000,
+              close: true,
+              gravity: "top",
+              position: "center",
+              stopOnFocus: true,
+              escapeMarkup: false,
+              style: {
+                background: type === "success" ? "linear-gradient(135deg, #10b981 0%, #059669 100%)" : "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+                borderRadius: "16px",
+                padding: "14px 18px",
+                fontFamily: "'Inter', sans-serif",
+                boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
+                minWidth: "340px",
+                maxWidth: "420px",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+              },
+              offset: {
+                x: 0,
+                y: 20
+              },
+              onClick: function(){}
+            }).showToast();
           };
 
           const handleSubmit = async () => {
-            if (!validate()) return;
+            console.log("handleSubmit called");
+            console.log("Form data:", form);
+            console.log("Active tab:", activeTab.value);
+            
+            if (!validate()) {
+              console.log("Validation failed");
+              return;
+            }
 
             loading.value = true;
 
@@ -988,6 +1136,9 @@
               }),
             };
 
+            console.log("Sending request to:", url);
+            console.log("Payload:", payload);
+
             try {
               const response = await fetch(url, {
                 method: "POST",
@@ -998,7 +1149,9 @@
                 body: JSON.stringify(payload),
               });
 
+              console.log("Response status:", response.status);
               const data = await response.json();
+              console.log("Response data:", data);
 
               if (response.ok && data.success) {
                 showToast(
@@ -1021,18 +1174,6 @@
             }
           };
 
-          const fillDemoData = () => {
-            if (activeTab.value === "login") {
-              form.email = "peminjam@sekolah.sch.id";
-              form.password = "password123";
-            } else {
-              form.name = "Peminjam Demo";
-              form.email = "peminjam.baru@sekolah.sch.id";
-              form.password = "password123";
-              form.identity = "123456789";
-            }
-          };
-
           return {
             activeTab,
             showPassword,
@@ -1045,13 +1186,15 @@
             getRoleLabel,
             getRoleIcon,
             validate,
-            handleSubmit,
-            fillDemoData
+            handleSubmit
           };
         }
       }).mount("#app");
       });
     }
   </script>
+
+  <!-- Toastify JS -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 </body>
 </html>

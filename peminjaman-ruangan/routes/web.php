@@ -20,9 +20,9 @@ Route::get('/', function () {
 
 // Public routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-// Registration - only for peminjam (self-registration)
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+// Registration - only for peminjam (self-registration), only for guests
+Route::post('/register', [AuthController::class, 'register'])->middleware('guest');
 
 // Authenticated routes
 Route::middleware('auth')->group(function () {
@@ -32,7 +32,8 @@ Route::middleware('auth')->group(function () {
     
     // Rooms - ONLY ADMIN can CRUD, others can only view
     Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
-    Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
+    
+    // CRUD routes - admin only (MUST BE BEFORE {room} route!)
     Route::middleware('can:isAdmin')->group(function () {
         Route::get('/rooms/create', [RoomController::class, 'create'])->name('rooms.create');
         Route::post('/rooms', [RoomController::class, 'store'])->name('rooms.store');
@@ -41,11 +42,13 @@ Route::middleware('auth')->group(function () {
         Route::delete('/rooms/{room}', [RoomController::class, 'destroy'])->name('rooms.destroy');
     });
     
+    // View detail - all can access (MUST BE AFTER /rooms/create!)
+    Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
+    
     // Bookings - all can view, ONLY PEMINJAM can create (pengajuan), admin & petugas can approve/reject
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
-    Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     
-    // Pengajuan Peminjaman - ONLY PEMINJAM
+    // Pengajuan Peminjaman - ONLY PEMINJAM (MUST BE BEFORE {booking} route!)
     Route::middleware('can:isPeminjam')->group(function () {
         Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
         Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
@@ -53,6 +56,9 @@ Route::middleware('auth')->group(function () {
         Route::put('/bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update');
         Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy');
     });
+    
+    // View detail - all can access (MUST BE AFTER /bookings/create!)
+    Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     
     // Approval - admin & petugas only
     Route::post('/bookings/{id}/status', [BookingController::class, 'updateStatus'])
@@ -69,7 +75,8 @@ Route::middleware('auth')->group(function () {
     
     // Jadwal Reguler - admin & petugas can CRUD, peminjam can only view
     Route::get('/jadwal-reguler', [JadwalRegulerController::class, 'index'])->name('jadwal-reguler.index');
-    Route::get('/jadwal-reguler/{jadwal_reguler}', [JadwalRegulerController::class, 'show'])->name('jadwal-reguler.show');
+    
+    // CRUD routes - admin & petugas only (MUST BE BEFORE {jadwal_reguler} route!)
     Route::middleware('can:isAdminOrPetugas')->group(function () {
         Route::get('/jadwal-reguler/create', [JadwalRegulerController::class, 'create'])->name('jadwal-reguler.create');
         Route::post('/jadwal-reguler', [JadwalRegulerController::class, 'store'])->name('jadwal-reguler.store');
@@ -77,6 +84,9 @@ Route::middleware('auth')->group(function () {
         Route::put('/jadwal-reguler/{jadwal_reguler}', [JadwalRegulerController::class, 'update'])->name('jadwal-reguler.update');
         Route::delete('/jadwal-reguler/{jadwal_reguler}', [JadwalRegulerController::class, 'destroy'])->name('jadwal-reguler.destroy');
     });
+    
+    // View detail - all can access (MUST BE AFTER /create and /edit routes!)
+    Route::get('/jadwal-reguler/{jadwal_reguler}', [JadwalRegulerController::class, 'show'])->name('jadwal-reguler.show');
     
     // Notifications - accessible by all authenticated users
     Route::get('/notifications', [NotificationController::class, 'index'])

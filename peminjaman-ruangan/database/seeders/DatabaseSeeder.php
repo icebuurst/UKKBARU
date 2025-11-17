@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         // Admin
         $admin = User::create([
             'name' => 'Admin System',
-            'email' => 'admin@sekolah.sch.id',
+            'email' => 'admin@smkn1bantul.sch.id',
             'password' => Hash::make('password123'),
             'role' => 'admin',
             'identity' => 'ADM001',
@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         // Petugas
         $petugas = User::create([
             'name' => 'Petugas Ruangan',
-            'email' => 'petugas@sekolah.sch.id',
+            'email' => 'petugas@smkn1bantul.sch.id',
             'password' => Hash::make('password123'),
             'role' => 'petugas',
             'identity' => 'PTG001',
@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
         // Peminjam
         $peminjam = User::create([
             'name' => 'Peminjam System',
-            'email' => 'peminjam@sekolah.sch.id',
+            'email' => 'peminjam@smkn1bantul.sch.id',
             'password' => Hash::make('password123'),
             'role' => 'peminjam',
             'identity' => 'PMJ001',
@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
 
         $siswa = User::create([
             'name' => 'Ahmad Fauzi',
-            'email' => 'ahmad.siswa@sekolah.sch.id',
+            'email' => 'ahmad.siswa@smkn1bantul.sch.id',
             'password' => Hash::make('password123'),
             'role' => 'peminjam',
             'identity' => '2024001',

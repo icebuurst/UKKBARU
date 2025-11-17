@@ -61,10 +61,10 @@
                     
                     <div class="row mb-3">
                         <div class="col-md-3 fw-semibold">Dibuat:</div>
-                        <div class="col-md-9">{{ $jadwal->created_at->format('d F Y H:i') }}</div>
+                        <div class="col-md-9">{{ $jadwal->created_at ? $jadwal->created_at->format('d F Y H:i') : '-' }}</div>
                     </div>
                     
-                    @if($jadwal->updated_at != $jadwal->created_at)
+                    @if($jadwal->updated_at && $jadwal->created_at && $jadwal->updated_at != $jadwal->created_at)
                     <div class="row">
                         <div class="col-md-3 fw-semibold">Terakhir Diupdate:</div>
                         <div class="col-md-9">{{ $jadwal->updated_at->format('d F Y H:i') }}</div>
